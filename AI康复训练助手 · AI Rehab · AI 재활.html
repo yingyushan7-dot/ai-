@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>AI Rehab · AI康复 · AI 재활</title>
+<meta name="claude:search" content="Trilingual (Chinese, English, Korean) AI rehabilitation therapy page. Open your camera to track movement, count repetitions and see a live motion meter during rehab exercises. Includes exercise guides for shoulder, knee and neck. Looks like a clean medical-style fitness tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f8f7;--card:#fff;--tx:#12302c;--mut:#5c7570;--ac:#0f9d8a;--ac2:#e6f5f2;--bd:#d5e4e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a18;--card:#142624;--tx:#e3f2ef;--mut:#8fb0aa;--ac:#35d0b9;--ac2:#18332f;--bd:#254441}}
+:root[data-theme="dark"]{--bg:#0d1a18;--card:#142624;--tx:#e3f2ef;--mut:#8fb0aa;--ac:#35d0b9;--ac2:#18332f;--bd:#254441}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 -apple-system,"Segoe UI","PingFang SC","Noto Sans KR","Malgun Gothic",sans-serif}
+.w{max-width:880px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px}
+.lang button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:6px 12px;cursor:pointer;font:inherit;font-size:14px}
+.lang button:first-child{border-radius:8px 0 0 8px}.lang button:last-child{border-radius:0 8px 8px 0}
+.lang button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.hero{padding:28px 0 12px}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.2;margin:0 0 10px}
+.hero p{color:var(--mut);margin:0;max-width:600px}
+h2{font-size:20px;margin:28px 0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mut);font-size:15px}
+.card .e{font-size:28px}
+.cam{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam .ph{color:#9bb;padding:20px;text-align:center;font-size:15px;position:relative}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;cursor:pointer}
+.btn.s{background:var(--ac2);color:var(--tx)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{text-align:center}.stat b{display:block;font-size:28px;color:var(--ac)}.stat span{font-size:13px;color:var(--mut)}
+.bar{height:10px;background:var(--ac2);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .1s}
+.msg{color:var(--mut);font-size:14px;min-height:22px}
+.note{font-size:13px;color:var(--mut);margin:28px 0 16px}
+</style>
+</head>
+<body>
+<div class="w">
+<header><div class="logo">🦾 AI Rehab</div>
+<div class="lang"><button data-l="zh" class="on">中文</button><button data-l="en">EN</button><button data-l="ko">한국어</button></div></header>
+
+<section class="hero"><h1 data-i="h1"></h1><p data-i="sub"></p></section>
+
+<h2 data-i="exT"></h2>
+<div class="grid">
+<div class="card"><div class="e">💪</div><h3 data-i="e1t"></h3><p data-i="e1d"></p></div>
+<div class="card"><div class="e">🦵</div><h3 data-i="e2t"></h3><p data-i="e2d"></p></div>
+<div class="card"><div class="e">🧍</div><h3 data-i="e3t"></h3><p data-i="e3d"></p></div>
+</div>
+
+<h2 data-i="camT"></h2>
+<div class="card">
+<div class="cam"><video id="v" playsinline muted></video><canvas id="o"></canvas><div class="ph" id="ph" data-i="ph"></div></div>
+<div class="ctl"><button class="btn" id="go" data-i="start"></button><button class="btn s" id="rst" data-i="reset"></button></div>
+<div class="msg" id="msg"></div>
+<div class="stats">
+<div class="stat"><b id="reps">0</b><span data-i="reps"></span></div>
+<div class="stat"><b id="rng">0%</b><span data-i="range"></span></div>
+<div class="stat"><b id="tm">0:00</b><span data-i="time"></span></div>
+</div>
+<div style="margin-top:12px;font-size:14px;color:var(--mut)"><span data-i="mot"></span><div class="bar"><i id="mb"></i></div></div>
+</div>
+
+<h2 data-i="howT"></h2>
+<div class="card"><ol style="margin:0;padding-left:20px;color:var(--mut)"><li data-i="h1s"></li><li data-i="h2s"></li><li data-i="h3s"></li></ol></div>
+
+<p class="note" data-i="disc"></p>
+</div>
+
+<script>
+const T={
+zh:{h1:"AI 康复训练助手",sub:"打开摄像头，实时监测动作幅度、重复次数与训练时长，让居家康复训练更有数据可依。",exT:"训练项目",e1t:"肩关节活动",e1d:"缓慢抬臂至肩高再放下，改善肩关节活动度。",e2t:"膝关节屈伸",e2d:"坐姿缓慢伸直并弯曲膝盖，增强股四头肌力量。",e3t:"颈部放松",e3d:"缓慢左右转头与点头，缓解颈部僵硬。",camT:"摄像头动作监测",ph:"点击“开启摄像头”开始。视频仅在本机处理，不会上传。",start:"开启摄像头",stop:"关闭摄像头",reset:"重置",reps:"重复次数",range:"动作幅度",time:"训练时间",mot:"实时动作强度",howT:"使用方法",h1s:"将设备放稳，让身体完整入镜，背景尽量简洁。",h2s:"开启摄像头，保持静止1秒后开始做动作。",h3s:"系统根据画面中运动区域的上下位移统计次数与幅度。",disc:"提示：本页使用画面运动分析，并非医学诊断或精确姿态识别。康复训练请遵循治疗师的指导，疼痛加剧时请立即停止。",e0:"无法打开摄像头：请允许权限，或在浏览器中直接打开此链接。",run:"监测中…请开始动作"},
+en:{h1:"AI Rehab Training Assistant",sub:"Turn on your camera to track movement range, repetitions and session time in real time, so home rehab is backed by data.",exT:"Exercises",e1t:"Shoulder mobility",e1d:"Slowly raise your arm to shoulder height and lower it to improve range of motion.",e2t:"Knee flexion/extension",e2d:"Seated, slowly straighten and bend the knee to strengthen the quadriceps.",e3t:"Neck relaxation",e3d:"Gently turn and nod your head to ease neck stiffness.",camT:"Camera movement tracking",ph:"Tap “Start camera” to begin. Video is processed on your device and never uploaded.",start:"Start camera",stop:"Stop camera",reset:"Reset",reps:"Reps",range:"Range",time:"Time",mot:"Live motion intensity",howT:"How to use",h1s:"Place your device steadily, keep your whole body in frame, with a plain background.",h2s:"Start the camera, stay still for one second, then begin the movement.",h3s:"The app counts reps and range from the up-and-down travel of the moving area.",disc:"Note: this page uses on-screen motion analysis, not medical diagnosis or precise pose recognition. Follow your therapist’s guidance and stop if pain increases.",e0:"Can’t open the camera: please allow permission, or open this link directly in your browser.",run:"Tracking… start your movement"},
+ko:{h1:"AI 재활 훈련 도우미",sub:"카메라를 켜서 동작 범위, 반복 횟수, 운동 시간을 실시간으로 확인하세요. 데이터 기반의 홈 재활을 도와줍니다.",exT:"운동 종류",e1t:"어깨 관절 가동",e1d:"팔을 어깨 높이까지 천천히 들었다 내려 관절 가동범위를 개선합니다.",e2t:"무릎 굴곡·신전",e2d:"앉아서 무릎을 천천히 펴고 굽혀 대퇴사두근을 강화합니다.",e3t:"목 이완",e3d:"고개를 좌우로 돌리고 끄덕여 목의 뻣뻣함을 완화합니다.",camT:"카메라 동작 분석",ph:"“카메라 켜기”를 눌러 시작하세요. 영상은 기기에서만 처리되며 업로드되지 않습니다.",start:"카메라 켜기",stop:"카메라 끄기",reset:"초기화",reps:"반복 횟수",range:"동작 범위",time:"운동 시간",mot:"실시간 움직임 강도",howT:"사용 방법",h1s:"기기를 안정적으로 두고 전신이 보이게 하며 배경은 단순하게 하세요.",h2s:"카메라를 켜고 1초간 정지한 뒤 동작을 시작하세요.",h3s:"움직이는 영역의 상하 이동을 바탕으로 횟수와 범위를 계산합니다.",disc:"참고: 이 페이지는 화면 움직임 분석을 사용하며 의학적 진단이나 정밀 자세 인식이 아닙니다. 치료사의 지도를 따르고 통증이 심해지면 중단하세요.",e0:"카메라를 열 수 없습니다. 권한을 허용하거나 브라우저에서 직접 이 링크를 열어 주세요.",run:"분석 중… 동작을 시작하세요"}};
+let L="zh",on=false,stream=null,raf=0,prev=null,t0=0,reps=0,dir=0,ext=0,sy=null,mn=1,mx=0;
+const $=id=>document.getElementById(id);
+function apply(l){L=l;document.documentElement.lang=l;
+document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T[l][e.dataset.i]);
+document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+$("go").textContent=T[l][on?"stop":"start"];document.title=T[l].h1}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>apply(b.dataset.l));
+function reset(){reps=0;dir=0;sy=null;mn=1;mx=0;t0=Date.now();$("reps").textContent=0;$("rng").textContent="0%";$("tm").textContent="0:00"}
+$("rst").onclick=reset;
+const W=64,H=48,wc=document.createElement("canvas");wc.width=W;wc.height=H;const wx=wc.getContext("2d",{willReadFrequently:true});
+function loop(){
+if(!on)return;const v=$("v");
+if(v.readyState>=2){wx.drawImage(v,0,0,W,H);const d=wx.getImageData(0,0,W,H).data,g=new Uint8Array(W*H);
+for(let i=0;i<W*H;i++)g[i]=(d[i*4]+d[i*4+1]+d[i*4+2])/3;
+const o=$("o"),ox=o.getContext("2d");if(o.width!==W){o.width=W;o.height=H}
+const im=ox.createImageData(W,H);let n=0,sY=0;
+if(prev){for(let i=0;i<W*H;i++){if(Math.abs(g[i]-prev[i])>22){n++;sY+=Math.floor(i/W);const k=i*4;im.data[k]=53;im.data[k+1]=208;im.data[k+2]=185;im.data[k+3]=200}}}
+ox.putImageData(im,0,0);prev=g;
+const mo=Math.min(1,n/(W*H*0.12));$("mb").style.width=(mo*100)+"%";
+if(n>25){const y=sY/n/H;sy=sy==null?y:sy*.7+y*.3;mn=Math.min(mn,sy);mx=Math.max(mx,sy);
+const th=0.07;if(dir===0){ext=sy;dir=1}
+if(dir===1){ext=Math.min(ext,sy);if(sy-ext>th){dir=-1;ext=sy}}
+else{ext=Math.max(ext,sy);if(ext-sy>th){dir=1;ext=sy;reps++;$("reps").textContent=reps}}
+$("rng").textContent=Math.round(Math.min(1,(mx-mn)/0.5)*100)+"%"}
+const s=Math.floor((Date.now()-t0)/1000);$("tm").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+raf=requestAnimationFrame(loop)}
+async function start(){
+try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw 0;
+stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:640,height:480},audio:false});
+const v=$("v");v.srcObject=stream;await v.play();on=true;prev=null;reset();$("ph").style.display="none";$("msg").textContent=T[L].run;
+$("go").textContent=T[L].stop;loop()}catch(e){$("msg").textContent=T[L].e0}}
+function stop(){on=false;cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());$("v").srcObject=null;
+$("ph").style.display="block";$("msg").textContent="";$("o").getContext("2d").clearRect(0,0,64,48);$("mb").style.width="0";$("go").textContent=T[L].start}
+$("go").onclick=()=>on?stop():start();
+apply("zh");
+</script>
+</body>
+</html>
